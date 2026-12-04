@@ -17,7 +17,9 @@ LINE = (
 
 def main() -> None:
     line = LINE.strip()
-    # The bounty requires a single line of 1-200 characters.
+    # The bounty requires a single line of 1-200 characters, not only
+    # whitespace: strip first, then check the stripped line is non-empty.
+    assert line, "line must not be only whitespace"
     assert 1 <= len(line) <= 200, f"line must be 1-200 chars, got {len(line)}"
     assert "\n" not in line, "line must be a single line"
     os.makedirs("/output", exist_ok=True)
